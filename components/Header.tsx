@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Apple, Wifi, Battery, Search } from 'lucide-react';
+import { Apple, Wifi, Battery, Search, ChevronDown } from 'lucide-react';
 import { useBoard } from '@/context/BoardContext';
 
 import { useRouter } from 'next/navigation';
@@ -41,10 +41,11 @@ export default function Header() {
           <span className="opacity-40">/</span>
           
           <div 
-            className="font-bold cursor-pointer hover:bg-black/10 px-1.5 rounded transition-colors -ml-1.5"
+            className="flex items-center gap-1 font-bold cursor-pointer bg-black/5 hover:bg-black/10 px-2 py-0.5 rounded-md transition-colors border border-black/5"
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
           >
-            {title}
+            <span className="text-blue-600">{title}</span>
+            <ChevronDown className="w-3 h-3 text-slate-400" />
           </div>
 
           {/* MacOS native style dropdown */}
